@@ -334,6 +334,31 @@ constructor(
         trackSelector.buildUponParameters().setOverrideForType(override).build())
   }
 
+  // ziptv2: metadati Media3 e sottotitoli testuali (logica nei helper Media3*).
+  // TODO: Migrate to stable API, see https://github.com/flutter/flutter/issues/147039.
+  @OptIn(UnstableApi::class)
+  override fun getMedia3Tracks(): NativeMedia3TrackData {
+    return NativeMedia3TrackData(
+        Media3TrackReader.read(exoPlayer.currentTracks),
+        Media3TextTrackSelection.isDisabled(exoPlayer.trackSelector as? DefaultTrackSelector))
+  }
+
+  // TODO: Migrate to stable API, see https://github.com/flutter/flutter/issues/147039.
+  @OptIn(UnstableApi::class)
+  override fun selectTextTrack(groupIndex: Long, trackIndex: Long) {
+    Media3TextTrackSelection.select(
+        exoPlayer.trackSelector as? DefaultTrackSelector,
+        exoPlayer.currentTracks,
+        groupIndex,
+        trackIndex)
+  }
+
+  // TODO: Migrate to stable API, see https://github.com/flutter/flutter/issues/147039.
+  @OptIn(UnstableApi::class)
+  override fun disableTextTracks() {
+    Media3TextTrackSelection.disable(exoPlayer.trackSelector as? DefaultTrackSelector)
+  }
+
   open fun dispose() {
     isDisposed = true
     mainHandler.removeCallbacksAndMessages(null)
