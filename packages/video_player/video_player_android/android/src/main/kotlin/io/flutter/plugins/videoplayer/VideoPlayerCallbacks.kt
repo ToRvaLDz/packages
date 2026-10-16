@@ -25,6 +25,9 @@ internal interface VideoPlayerCallbacks {
 
   fun onVideoTrackChanged(selectedTrackId: String?)
 
+  // ziptv2: cue dei sottotitoli testuali.
+  fun onCues(event: CuesEvent)
+
   /* Called when the player is disposed and the channel is no longer needed. */
   fun onDisposed()
 }

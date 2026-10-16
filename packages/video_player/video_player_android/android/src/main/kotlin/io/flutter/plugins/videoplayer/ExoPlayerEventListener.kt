@@ -10,6 +10,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
 import androidx.media3.common.Tracks
+import androidx.media3.common.text.CueGroup
 import androidx.media3.exoplayer.ExoPlayer
 
 internal abstract class ExoPlayerEventListener(
@@ -125,6 +126,11 @@ internal abstract class ExoPlayerEventListener(
     // Find the currently selected video track and notify
     val selectedVideoTrackId = findSelectedVideoTrackId(tracks)
     events.onVideoTrackChanged(selectedVideoTrackId)
+  }
+
+  // ziptv2: inoltra i cue (un gruppo vuoto cancella il sottotitolo).
+  override fun onCues(cueGroup: CueGroup) {
+    events.onCues(CueMessageMapper.toEvent(cueGroup))
   }
 
   /**

@@ -128,4 +128,14 @@ public final class VideoPlayerEventCallbacksTest {
     // Disposing the callback handler should unregister it as the stream handler to avoid leaking.
     verify(mockEventChannel).setStreamHandler(null);
   }
+
+  @Test
+  public void onCuesSendsTheEventAsIs() {
+    CuesEvent event = new CuesEvent(java.util.Arrays.asList("a", "b"), 7L, true);
+
+    eventCallbacks.onCues(event);
+
+    verify(mockEventSink).success(eventCaptor.capture());
+    assertEquals(event, eventCaptor.getValue());
+  }
 }

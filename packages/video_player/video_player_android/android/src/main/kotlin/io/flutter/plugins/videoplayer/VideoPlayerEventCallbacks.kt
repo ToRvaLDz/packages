@@ -43,6 +43,10 @@ private constructor(
     eventSink.success(VideoTrackChangedEvent(selectedTrackId))
   }
 
+  override fun onCues(event: CuesEvent) {
+    eventSink.success(event)
+  }
+
   override fun onDisposed() {
     eventChannel?.setStreamHandler(null)
   }
