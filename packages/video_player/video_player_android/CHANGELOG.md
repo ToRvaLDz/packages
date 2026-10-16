@@ -1,3 +1,7 @@
+## 2.13.0+ziptv2.1
+
+* Fork ziptv2: aggiunge `getMedia3Tracks()`, `selectTextTrack()`, `cuesFor()` su `AndroidVideoPlayer` (metadati `Format` Media3 e sottotitoli testuali embedded).
+
 ## 2.13.0
 
 * Converts native implementation code to Kotlin.
