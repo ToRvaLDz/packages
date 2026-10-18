@@ -996,7 +996,12 @@ data class Media3TrackFormatMessage (
   val colorSpace: Long? = null,
   val colorRange: Long? = null,
   val colorTransfer: Long? = null,
-  val hasHdrStaticInfo: Boolean? = null
+  val hasHdrStaticInfo: Boolean? = null,
+  /**
+   * Color transfer read from the HEVC SPS VUI of the bitstream (`C.COLOR_TRANSFER_*`),
+   * null when absent or not HEVC.
+   */
+  val bitstreamColorTransfer: Long? = null
 )
  {
   companion object {
@@ -1025,7 +1030,8 @@ data class Media3TrackFormatMessage (
       val colorRange = pigeonVar_list[21] as Long?
       val colorTransfer = pigeonVar_list[22] as Long?
       val hasHdrStaticInfo = pigeonVar_list[23] as Boolean?
-      return Media3TrackFormatMessage(type, groupIndex, trackIndex, isSelected, isSupported, selectionFlags, roleFlags, id, label, language, sampleMimeType, containerMimeType, codecs, bitrate, width, height, frameRate, channelCount, sampleRate, pcmEncoding, colorSpace, colorRange, colorTransfer, hasHdrStaticInfo)
+      val bitstreamColorTransfer = pigeonVar_list[24] as Long?
+      return Media3TrackFormatMessage(type, groupIndex, trackIndex, isSelected, isSupported, selectionFlags, roleFlags, id, label, language, sampleMimeType, containerMimeType, codecs, bitrate, width, height, frameRate, channelCount, sampleRate, pcmEncoding, colorSpace, colorRange, colorTransfer, hasHdrStaticInfo, bitstreamColorTransfer)
     }
   }
   fun toList(): List<Any?> {
@@ -1054,6 +1060,7 @@ data class Media3TrackFormatMessage (
       colorRange,
       colorTransfer,
       hasHdrStaticInfo,
+      bitstreamColorTransfer,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -1064,7 +1071,7 @@ data class Media3TrackFormatMessage (
       return true
     }
     val other = other as Media3TrackFormatMessage
-    return MessagesPigeonUtils.deepEquals(this.type, other.type) && MessagesPigeonUtils.deepEquals(this.groupIndex, other.groupIndex) && MessagesPigeonUtils.deepEquals(this.trackIndex, other.trackIndex) && MessagesPigeonUtils.deepEquals(this.isSelected, other.isSelected) && MessagesPigeonUtils.deepEquals(this.isSupported, other.isSupported) && MessagesPigeonUtils.deepEquals(this.selectionFlags, other.selectionFlags) && MessagesPigeonUtils.deepEquals(this.roleFlags, other.roleFlags) && MessagesPigeonUtils.deepEquals(this.id, other.id) && MessagesPigeonUtils.deepEquals(this.label, other.label) && MessagesPigeonUtils.deepEquals(this.language, other.language) && MessagesPigeonUtils.deepEquals(this.sampleMimeType, other.sampleMimeType) && MessagesPigeonUtils.deepEquals(this.containerMimeType, other.containerMimeType) && MessagesPigeonUtils.deepEquals(this.codecs, other.codecs) && MessagesPigeonUtils.deepEquals(this.bitrate, other.bitrate) && MessagesPigeonUtils.deepEquals(this.width, other.width) && MessagesPigeonUtils.deepEquals(this.height, other.height) && MessagesPigeonUtils.deepEquals(this.frameRate, other.frameRate) && MessagesPigeonUtils.deepEquals(this.channelCount, other.channelCount) && MessagesPigeonUtils.deepEquals(this.sampleRate, other.sampleRate) && MessagesPigeonUtils.deepEquals(this.pcmEncoding, other.pcmEncoding) && MessagesPigeonUtils.deepEquals(this.colorSpace, other.colorSpace) && MessagesPigeonUtils.deepEquals(this.colorRange, other.colorRange) && MessagesPigeonUtils.deepEquals(this.colorTransfer, other.colorTransfer) && MessagesPigeonUtils.deepEquals(this.hasHdrStaticInfo, other.hasHdrStaticInfo)
+    return MessagesPigeonUtils.deepEquals(this.type, other.type) && MessagesPigeonUtils.deepEquals(this.groupIndex, other.groupIndex) && MessagesPigeonUtils.deepEquals(this.trackIndex, other.trackIndex) && MessagesPigeonUtils.deepEquals(this.isSelected, other.isSelected) && MessagesPigeonUtils.deepEquals(this.isSupported, other.isSupported) && MessagesPigeonUtils.deepEquals(this.selectionFlags, other.selectionFlags) && MessagesPigeonUtils.deepEquals(this.roleFlags, other.roleFlags) && MessagesPigeonUtils.deepEquals(this.id, other.id) && MessagesPigeonUtils.deepEquals(this.label, other.label) && MessagesPigeonUtils.deepEquals(this.language, other.language) && MessagesPigeonUtils.deepEquals(this.sampleMimeType, other.sampleMimeType) && MessagesPigeonUtils.deepEquals(this.containerMimeType, other.containerMimeType) && MessagesPigeonUtils.deepEquals(this.codecs, other.codecs) && MessagesPigeonUtils.deepEquals(this.bitrate, other.bitrate) && MessagesPigeonUtils.deepEquals(this.width, other.width) && MessagesPigeonUtils.deepEquals(this.height, other.height) && MessagesPigeonUtils.deepEquals(this.frameRate, other.frameRate) && MessagesPigeonUtils.deepEquals(this.channelCount, other.channelCount) && MessagesPigeonUtils.deepEquals(this.sampleRate, other.sampleRate) && MessagesPigeonUtils.deepEquals(this.pcmEncoding, other.pcmEncoding) && MessagesPigeonUtils.deepEquals(this.colorSpace, other.colorSpace) && MessagesPigeonUtils.deepEquals(this.colorRange, other.colorRange) && MessagesPigeonUtils.deepEquals(this.colorTransfer, other.colorTransfer) && MessagesPigeonUtils.deepEquals(this.hasHdrStaticInfo, other.hasHdrStaticInfo) && MessagesPigeonUtils.deepEquals(this.bitstreamColorTransfer, other.bitstreamColorTransfer)
   }
 
   override fun hashCode(): Int {
@@ -1093,10 +1100,11 @@ data class Media3TrackFormatMessage (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.colorRange)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.colorTransfer)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.hasHdrStaticInfo)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.bitstreamColorTransfer)
     return result
   }
   override fun toString(): String {
-    return "Media3TrackFormatMessage(type=$type, groupIndex=$groupIndex, trackIndex=$trackIndex, isSelected=$isSelected, isSupported=$isSupported, selectionFlags=$selectionFlags, roleFlags=$roleFlags, id=$id, label=$label, language=$language, sampleMimeType=$sampleMimeType, containerMimeType=$containerMimeType, codecs=$codecs, bitrate=$bitrate, width=$width, height=$height, frameRate=$frameRate, channelCount=$channelCount, sampleRate=$sampleRate, pcmEncoding=$pcmEncoding, colorSpace=$colorSpace, colorRange=$colorRange, colorTransfer=$colorTransfer, hasHdrStaticInfo=$hasHdrStaticInfo)"
+    return "Media3TrackFormatMessage(type=$type, groupIndex=$groupIndex, trackIndex=$trackIndex, isSelected=$isSelected, isSupported=$isSupported, selectionFlags=$selectionFlags, roleFlags=$roleFlags, id=$id, label=$label, language=$language, sampleMimeType=$sampleMimeType, containerMimeType=$containerMimeType, codecs=$codecs, bitrate=$bitrate, width=$width, height=$height, frameRate=$frameRate, channelCount=$channelCount, sampleRate=$sampleRate, pcmEncoding=$pcmEncoding, colorSpace=$colorSpace, colorRange=$colorRange, colorTransfer=$colorTransfer, hasHdrStaticInfo=$hasHdrStaticInfo, bitstreamColorTransfer=$bitstreamColorTransfer)"
   }
 }
 
