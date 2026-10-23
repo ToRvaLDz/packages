@@ -33,7 +33,7 @@ kotlin {
 
 android {
     namespace = "io.flutter.plugins.videoplayer"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 24
@@ -53,7 +53,7 @@ android {
     }
 
     dependencies {
-        val exoplayerVersion = "1.9.2"
+        val exoplayerVersion = "1.12.0-alpha01"
         implementation("androidx.media3:media3-exoplayer:${exoplayerVersion}")
         implementation("androidx.media3:media3-exoplayer-hls:${exoplayerVersion}")
         implementation("androidx.media3:media3-exoplayer-dash:${exoplayerVersion}")
@@ -100,6 +100,8 @@ android {
                     "--add-opens=java.desktop/java.awt.font=ALL-UNNAMED",
                     "--add-opens=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",
                 )
+                // Robolectric 4.17 sull'SDK 37 accede a jdk.internal.access (#635).
+                it.jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED")
             }
         }
     }
