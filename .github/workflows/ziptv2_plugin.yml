@@ -191,8 +191,9 @@ jobs:
             title="Rebase di ziptv2 su $TAG_PREFIX* in conflitto"
             body=$(printf 'Il rebase di `ziptv2` (%s, base `%s`) su `%s` va in conflitto.\n\nFile in conflitto:\n%s\n\nRun: %s\n\nRisolvi a mano col merge driver configurato (vedi `.ziptv2/README.md`): `git rebase --onto %s %s` sul branch `ziptv2` e `git push --force-with-lease`.' \
               "${OURS:0:8}" "$BASE" "$LATEST" "$files" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$LATEST" "$BASE")
-            issue=$(gh issue list --state open --search "in:title \"Rebase di ziptv2\"" --json number --jq '.[0].number // empty')
-            if [ -n "$issue" ]; then gh issue comment "$issue" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+            # -R esplicito: in un fork gh punta di default al repo upstream (flutter/packages, issue disabilitate).
+            issue=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"Rebase di ziptv2\"" --json number --jq '.[0].number // empty')
+            if [ -n "$issue" ]; then gh issue comment -R "$GITHUB_REPOSITORY" "$issue" --body "$body"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi
             echo "::error::rebase su $LATEST in conflitto"
             exit 1
           fi
